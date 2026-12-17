@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كاميرا سيارة دي دي باي N4T Pro | The Finds Boutique</title>
+    <!-- كود Meta Pixel الأساسي لمتجر The Finds Boutique -->
+    <script>
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '1135112882656338');
+        fbq('track', 'PageView');
+        fbq('track', 'ViewContent', {
+            content_name: 'DDPAI N4T Pro 3-Channel Dash Cam',
+            content_category: 'Dash Cam',
+            value: 479.00,
+            currency: 'SAR'
+        });
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+        src="https://www.facebook.com/tr?id=1135112882656338&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- نهاية Meta Pixel -->
+    <!-- تحميل خط Cairo من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            DEFAULT: '#172D35',
+                            light: '#223E48',
+                            slate: '#355D7B',
+                        },
+                        gold: {
+                            DEFAULT: '#C5A572',
+                            dark: '#B89A63',
+                            light: '#DFCBA8',
+                        },
+                        ivory: {
+                            DEFAULT: '#F8F5EF',
+                            card: '#FFFDF9',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #F8F5EF;
+            color: #172D35;
+            scroll-behavior: smooth;
+        }
+        /* تأثير نبض لطيف لشارة الندرة */
+        @keyframes softPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .pulse-badge {
+            animation: softPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        /* تنسيق التبويب النشط */
+        .tab-btn.active {
+            background-color: #172D35;
+            color: #FFFDF9;
+            border-color: #172D35;
+            box-shadow: 0 10px 25px -5px rgba(23, 45, 53, 0.25);
+        }
+        .tab-btn.active svg {
+            color: #C5A572;
+        }
+        /* تأثير ناعم لفتح الأسئلة الشائعة */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+        details[open] .faq-icon {
+            transform: rotate(180deg);
+        }
+        /* Lightbox */
+        #lightboxModal.active {
+            display: flex;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold/30 selection:text-navy pb-20 md:pb-0">
+
+    <!-- نافذة تكبير الصور (Lightbox Modal) -->
+    <div id="lightboxModal" onclick="closeLightbox(event)" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy/95 backdrop-blur-sm p-4 sm:p-8 cursor-zoom-out">
+        <button onclick="closeLightbox(event, true)" aria-label="إغلاق" class="absolute top-5 left-5 bg-white/10 hover:bg-white/20 text-ivory-card border border-white/20 w-11 h-11 rounded-full flex items-center justify-center transition cursor-pointer">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+        <div class="relative max-w-4xl w-full flex flex-col items-center">
+            <img id="lightboxImg" src="" alt="تكبير صورة المنتج" class="max-h-[82vh] w-auto rounded-2xl shadow-2xl border border-gold/30 object-contain cursor-default" onclick="event.stopPropagation()">
+            <p id="lightboxCaption" class="mt-4 text-sm sm:text-base font-bold text-gold-light text-center"></p>
+        </div>
+    </div>
+
+    <!-- إشعار نسخ الكود (Toast) -->
+    <div id="copyToast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 bg-navy text-ivory-card border border-gold/40 px-5 py-3 rounded-2xl shadow-2xl transition-all duration-300">
+        <svg class="w-5 h-5 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span class="font-bold text-sm">تم نسخ كود الخصم <span class="text-gold tracking-wider">LO10</span> بنجاح!</span>
+    </div>
+
+    <!-- 1. شريط الإعلانات العلوي (Top Announcement Bar) -->
+    <div class="bg-navy text-ivory-card py-2.5 px-4 border-b border-gold/25">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-xs sm:text-sm font-semibold">
+            <span class="inline-flex items-center gap-1.5 text-gold-light">
+                <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0113 13a2.99 2.99 0 01-.879 2.121z" clip-rule="evenodd"></path>
+                </svg>
+                خصم خاص 20% لفترة محدودة!
+            </span>
+            <span class="hidden sm:inline text-white/30">|</span>
+            <span>استخدم كود الخصم الإضافي:</span>
+            <button onclick="copyPromoCode()" class="inline-flex items-center gap-1.5 bg-gold/15 hover:bg-gold/25 text-gold border border-gold/40 px-3 py-1 rounded-full transition cursor-pointer">
+                <span class="font-extrabold tracking-widest">LO10</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- الهيدر البسيط -->
+    <header class="sticky top-0 z-40 bg-ivory/90 backdrop-blur-md border-b border-navy/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-navy text-gold flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                    </svg>
+                </div>
+                <div class="leading-tight">
+                    <span class="block text-sm sm:text-base font-extrabold text-navy tracking-tight">The Finds Boutique</span>
+                    <span class="block text-[10px] font-semibold text-gold-dark tracking-wider uppercase">مختاراتك الذكية</span>
+                </div>
+            </a>
+
+            <a href="https://the-finds-boutique.vercel.app/" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 bg-navy hover:bg-navy-light text-ivory-card text-xs sm:text-sm font-bold px-4 sm:px-5 py-2.5 rounded-xl shadow-md hover:shadow-lg transition">
+                <span>اطلب الآن</span>
+                <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <!-- 2. القسم الرئيسي (Hero Section) -->
+    <section class="relative overflow-hidden py-10 sm:py-16 lg:py-20">
+        <!-- لمسة خلفية جمالية -->
+        <div class="absolute top-0 left-0 w-96 h-96 bg-gold/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-navy-slate/10 rounded-full blur-3xl translate-x-1/3 translate-y-1/3 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- العمود الأيمن: تفاصيل المنتج والطلب -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- شارة الندرة والترتيب -->
+                    <div class="inline-flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center gap-1.5 bg-amber-50 border border-amber-300/70 text-amber-900 text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full">
+                            <span class="w-2 h-2 rounded-full bg-amber-600 pulse-badge"></span>
+                            #20 في كاميرات داش | باقي 2 وحدات فقط في المخزون!
+                        </span>
+                    </div>
+
+                    <!-- العنوان الرئيسي -->
+                    <div class="space-y-3">
+                        <div class="inline-block text-xs font-extrabold tracking-widest uppercase text-gold-dark">
+                            DDPAI N4T Pro • 3-Channel Dash Cam
+                        </div>
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-navy leading-[1.25]">
+                            كاميرا سيارة دي دي باي <span class="text-navy-slate">N4T Pro</span>
+                        </h1>
+                        <p class="text-base sm:text-lg text-navy/80 font-medium leading-relaxed max-w-2xl">
+                            حماية شاملة لسيارتك من كل زاوية: كاميرا سيارة بـ <strong>3 قنوات دقة 4K+1080P+1080P</strong> (أمامي وداخلي وخلفي)، مع رؤية ليلية بالذكاء الاصطناعي ومقاومة عالية لحرارة الصيف.
+                        </p>
+                    </div>
+
+                    <!-- التقييم -->
+                    <div class="flex items-center gap-3">
+                        <div class="flex items-center gap-0.5 text-amber-500" aria-label="التقييم 3.5 من 5">
+                            <!-- 3 نجوم كاملة -->
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <!-- نصف نجمة -->
+                            <svg class="w-5 h-5" viewBox="0 0 20 20">
+                                <defs>
+                                    <linearGradient id="halfStar">
+                                        <stop offset="50%" stop-color="#f59e0b"/>
+                                        <stop offset="50%" stop-color="#d1d5db"/>
+                                    </linearGradient>
+                                </defs>
+                                <path fill="url(#halfStar)" d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                            </svg>
+                            <!-- نجمة فارغة -->
+                            <svg class="w-5 h-5 text-gray-300 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        </div>
+                        <span class="text-sm font-bold text-navy">3.5 من 5</span>
+                        <span class="text-sm text-navy/60">(6 تقييمات)</span>
+                    </div>
+
+                    <!-- بطاقة السعر -->
+                    <div class="bg-ivory-card border border-navy/10 rounded-3xl p-5 sm:p-6 shadow-sm space-y-5">
+                        <div class="flex flex-wrap items-end justify-between gap-4">
+                            <div>
+                                <span class="block text-xs font-bold text-navy/60 mb-1">السعر الحالي شامل العرض:</span>
+                                <div class="flex items-baseline gap-3">
+                                    <span class="text-3xl sm:text-4xl font-black text-navy">479.00 <span class="text-lg font-bold text-navy-slate">ريال</span></span>
+                                    <span class="text-base sm:text-lg text-navy/40 line-through font-semibold">599.00 ريال</span>
+                                </div>
+                            </div>
+                            <span class="inline-flex items-center bg-emerald-50 text-emerald-800 border border-emerald-200 text-sm font-extrabold px-3.5 py-1.5 rounded-xl">
+                                وفر 20%
+                            </span>
+                        </div>
+
+                        <!-- صندوق كود الخصم التفاعلي -->
+                        <div class="bg-ivory border-2 border-dashed border-gold rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-navy text-gold flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span class="block text-xs font-bold text-navy/60">كود خصم إضافي حصري عند الدفع:</span>
+                                    <span class="text-xl font-black text-navy tracking-widest">LO10</span>
+                                </div>
+                            </div>
+                            <button onclick="copyPromoCode()" id="heroCopyBtn"
+                                    class="inline-flex items-center justify-center gap-2 bg-gold hover:bg-gold-dark text-navy font-extrabold text-sm px-5 py-2.5 rounded-xl shadow-sm transition cursor-pointer">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                </svg>
+                                <span>نسخ الكود</span>
+                            </button>
+                        </div>
+
+                        <!-- زر الشراء الرئيسي -->
+                        <a href="https://the-finds-boutique.vercel.app/" target="_blank" rel="noopener noreferrer"
+                           class="w-full inline-flex items-center justify-center gap-3 bg-navy hover:bg-navy-light text-ivory-card font-extrabold text-base sm:text-lg py-4 px-6 rounded-2xl shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5">
+                            <span>اطلب الآن من نون عبر متجرنا</span>
+                            <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                            </svg>
+                        </a>
+
+                        <!-- نقاط الثقة السريعة -->
+                        <div class="grid grid-cols-3 gap-2 pt-1 text-center text-[11px] sm:text-xs font-bold text-navy/70">
+                            <div class="flex items-center justify-center gap-1">
+                                <svg class="w-4 h-4 text-gold-dark shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                                <span>أصلي 100%</span>
+                            </div>
+                            <div class="flex items-center justify-center gap-1">
+                <!-- العمود الأيسر: الصورة الرئيسية 1.png مع إمكانية التكبير -->
+                <div class="lg:col-span-5">
+                    <div class="group relative bg-ivory-card rounded-[2rem] p-3 shadow-2xl border border-gold/30 overflow-hidden cursor-zoom-in"
+                         onclick="openLightbox('1.png', 'كاميرا سيارة دي دي باي N4T Pro - تغطية ثلاثية القنوات بدقة 4K')">
+                        <div class="relative overflow-hidden rounded-[1.5rem]">
+                            <img src="1.png"
+                                 onerror="this.src='https://placehold.co/800x1000/172D35/C5A572?text=DDPAI+N4T+Pro+1.png'"
+                                 alt="كاميرا سيارة دي دي باي N4T Pro ثلاثية القنوات"
+                                 class="w-full h-auto object-cover rounded-[1.5rem] transition-transform duration-500 group-hover:scale-[1.03]">
+                            <!-- زر تكبير عائم -->
+                            <div class="absolute bottom-4 left-4 bg-navy/85 backdrop-blur-md text-ivory-card border border-gold/40 px-3.5 py-2 rounded-xl flex items-center gap-2 text-xs font-bold shadow-lg">
+                                <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
+                                </svg>
+                                <span>اضغط لتكبير الصورة</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 2.5 قسم استعراض المميزات الذكية داخل السيارة (الصورة 2.png) -->
+    <section class="py-14 sm:py-20 bg-ivory">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- الصورة 2.png -->
+                <div class="lg:col-span-6 order-2 lg:order-1">
+                    <div class="group relative bg-ivory-card rounded-[2rem] p-3 shadow-xl border border-navy/10 hover:border-gold/50 transition cursor-zoom-in"
+                         onclick="openLightbox('2.png', 'المميزات الذكية داخل السيارة - NightVIS 2.0، ADAS 2.0، Wi-Fi 6 & 4G')">
+                        <div class="relative overflow-hidden rounded-[1.5rem]">
+                            <img src="2.png"
+                                 onerror="this.src='https://placehold.co/800x1000/F8F5EF/172D35?text=DDPAI+N4T+Pro+2.png'"
+                                 alt="كاميرا دي دي باي N4T Pro مثبتة داخل السيارة مع تفاصيل المميزات"
+                                 class="w-full h-auto object-cover rounded-[1.5rem] transition-transform duration-500 group-hover:scale-[1.02]">
+                            <div class="absolute bottom-4 left-4 bg-navy/85 backdrop-blur-md text-ivory-card border border-gold/40 px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-xs font-bold shadow-lg">
+                                <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
+                                </svg>
+                                <span>تكبير</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- النص التفصيلي -->
+                <div class="lg:col-span-6 order-1 lg:order-2 space-y-6">
+                    <span class="inline-block text-xs font-extrabold tracking-widest uppercase text-gold-dark bg-gold/15 px-3.5 py-1.5 rounded-full">
+                        ذكاء وأمان داخل السيارة
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-navy leading-snug">
+                        تصميم مدمج وأنيق يخفي وراءه أقوى تقنيات الحماية
+                    </h2>
+                    <p class="text-sm sm:text-base text-navy/80 leading-relaxed">
+                        تم تصميم <strong>DDPAI N4T Pro</strong> لتثبت بسلاسة خلف المرآة دون حجب الرؤية، مع شاشة معاينة مدمجة وأزرار تحكم سهلة.
+                    </p>
+                    <ul class="space-y-3.5 text-sm sm:text-base font-semibold text-navy/85">
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-navy text-gold flex items-center justify-center shrink-0 mt-0.5 text-xs font-black">✓</span>
+                            <span><strong>رؤية ليلية NightVIS 2.0 بالذكاء الاصطناعي:</strong> وضوح استثنائي للوحات السيارات والطريق حتى في الظلام.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-navy text-gold flex items-center justify-center shrink-0 mt-0.5 text-xs font-black">✓</span>
+                            <span><strong>مراقبة إيقاف 24 ساعة:</strong> حماية مستمرة لسيارتك أثناء الوقوف وتسجيل أي اهتزاز أو اصطدام تلقائياً.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-navy text-gold flex items-center justify-center shrink-0 mt-0.5 text-xs font-black">✓</span>
+                            <span><strong>اتصال 4G وواي فاي 6:</strong> معاينة فورية وتحميل سريع للمقاطع عبر التطبيق في هاتفك.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-navy text-gold flex items-center justify-center shrink-0 mt-0.5 text-xs font-black">✓</span>
+                            <span><strong>تنبيهات ADAS 2.0 الذكية:</strong> تنبيه صوتي لإرهاق السائق وتحرك السيارة الأمامية.</span>
+                        </li>
+                    </ul>
+                    <div class="pt-2">
+                        <a href="https://the-finds-boutique.vercel.app/" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 bg-navy hover:bg-navy-light text-ivory-card font-bold text-sm sm:text-base px-6 py-3.5 rounded-2xl shadow-md transition">
+                            <span>اطلبها الآن مع خصم الكود LO10</span>
+                            <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. شبكة المميزات الرئيسية (Key Features Grid) -->
+    <section class="py-14 sm:py-20 bg-ivory-card border-y border-navy/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
+                <span class="text-xs font-extrabold text-gold-dark tracking-widest uppercase">لماذا يختارها السائقون؟</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-navy">كل ما تحتاجه لأمان سيارتك في جهاز واحد</h2>
+                <p class="text-sm sm:text-base text-navy/70 font-medium">تقنيات تصوير وحماية ذكية مصممة خصيصاً للقيادة اليومية وأجواء السعودية.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- ميزة 1 -->
+                <div class="bg-ivory rounded-2xl p-6 border border-navy/10 hover:border-gold/60 hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-navy text-gold flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-navy mb-2">تصوير ثلاثي القنوات + HDR</h3>
+                    <p class="text-sm text-navy/75 leading-relaxed">تسجيل متزامن بدقة 4K أمامي + 1080P داخلي + 1080P خلفي مع تقنية HDR لتفاصيل واضحة في الشمس والظل.</p>
+                </div>
+
+                <!-- ميزة 2 -->
+                <div class="bg-ivory rounded-2xl p-6 border border-navy/10 hover:border-gold/60 hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-navy text-gold flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-navy mb-2">رؤية ليلية بالذكاء الاصطناعي</h3>
+                    <p class="text-sm text-navy/75 leading-relaxed">تقنية NightVIS 2.0 مع معالج AI ISP تمنحك لقطات ليلية صافية لقراءة اللوحات والتفاصيل في الإضاءة الضعيفة.</p>
+                </div>
+
+                <!-- ميزة 3 -->
+                <div class="bg-ivory rounded-2xl p-6 border border-navy/10 hover:border-gold/60 hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-navy text-gold flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-navy mb-2">وضع إيقاف وحماية 24 ساعة</h3>
+                    <p class="text-sm text-navy/75 leading-relaxed">مراقبة مستمرة لسيارتك أثناء الوقوف لحمايتها وتسجيل أي حركة أو اصطدام مفاجئ تلقائياً.</p>
+                </div>
+
+                <!-- ميزة 4 -->
+                <div class="bg-ivory rounded-2xl p-6 border border-navy/10 hover:border-gold/60 hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-navy text-gold flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-navy mb-2">واي فاي 6 + GPS + دعم 4G</h3>
+                    <p class="text-sm text-navy/75 leading-relaxed">نقل فيديو فائق السرعة عبر Wi-Fi 6 مع تحديد المسار والسرعة بالـ GPS وإمكانية الدعم عبر شبكة 4G.</p>
+                </div>
+
+                <!-- ميزة 5 -->
+                <div class="bg-ivory rounded-2xl p-6 border border-navy/10 hover:border-gold/60 hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-navy text-gold flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-navy mb-2">نظام مساعدة السائق ADAS 2.0</h3>
+                    <p class="text-sm text-navy/75 leading-relaxed">تنبيهات صوتية ذكية لزيادة الأمان: تنبيه إرهاق السائق وتنبيه تحرك السيارة التي أمامك.</p>
+                </div>
+
+                <!-- ميزة 6 -->
+                <div class="bg-ivory rounded-2xl p-6 border border-navy/10 hover:border-gold/60 hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-navy text-gold flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-navy mb-2">مكثف فائق + كارت 64GB مجاني</h3>
+                    <p class="text-sm text-navy/75 leading-relaxed">يتحمل الحرارة العالية من -20°C حتى 70°C بأمان تام، ويأتي مرفقاً بكارت ذاكرة 64 جيجابايت عالي السرعة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. قسم تفاصيل القنوات الثلاث والمواصفات (الصورة 3.png + جدول المواصفات) -->
+    <section class="py-14 sm:py-20 bg-ivory-card border-t border-navy/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 space-y-2">
+                <span class="text-xs font-extrabold text-gold-dark tracking-widest uppercase">تغطية شاملة ومواصفات تقنية</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-navy">تفاصيل القنوات الثلاث ومواصفات DDPAI N4T Pro</h2>
+                <p class="text-sm sm:text-base text-navy/70">دقة 4K أمامي + 1080P داخلي + 1080P خلفي مع مكثف فائق مقاوم للحرارة وكارت 64 جيجابايت مرفق.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+                <!-- الصورة 3.png -->
+                <div class="lg:col-span-5">
+                    <div class="group relative bg-ivory rounded-[2rem] p-3 shadow-xl border border-navy/10 hover:border-gold/50 transition cursor-zoom-in"
+                         onclick="openLightbox('3.png', 'كاميرا DDPAI N4T Pro - 3 قنوات تسجيل + مكثف فائق + بطاقة 64GB مرفقة')">
+                        <div class="relative overflow-hidden rounded-[1.5rem]">
+                            <img src="3.png"
+                                 onerror="this.src='https://placehold.co/800x1000/172D35/DFCBA8?text=DDPAI+N4T+Pro+3.png'"
+                                 alt="تفاصيل القنوات الثلاث ومكونات كاميرا دي دي باي N4T Pro"
+                                 class="w-full h-auto object-cover rounded-[1.5rem] transition-transform duration-500 group-hover:scale-[1.02]">
+                            <div class="absolute bottom-4 left-4 bg-navy/85 backdrop-blur-md text-ivory-card border border-gold/40 px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-xs font-bold shadow-lg">
+                                <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
+                                </svg>
+                                <span>تكبير</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- جدول المواصفات الفنية -->
+                <div class="lg:col-span-7 overflow-hidden rounded-3xl border border-navy/15 shadow-sm bg-ivory">
+                    <table class="w-full text-right border-collapse">
+                        <tbody class="divide-y divide-navy/10 text-sm sm:text-base">
+                            <tr class="hover:bg-gold/5 transition">
+                                <th class="py-4 px-5 font-extrabold text-navy bg-navy/5 w-2/5 sm:w-1/3">دقة التصوير</th>
+                                <td class="py-4 px-5 font-semibold text-navy/85">4K أمامي + 1080P داخلي + 1080P خلفي (مع HDR)</td>
+                            </tr>
+                            <tr class="hover:bg-gold/5 transition">
+                                <th class="py-4 px-5 font-extrabold text-navy bg-navy/5">الرؤية الليلية</th>
+                                <td class="py-4 px-5 font-semibold text-navy/85">NightVIS 2.0 بالذكاء الاصطناعي (AI ISP)</td>
+                            </tr>
+                            <tr class="hover:bg-gold/5 transition">
+                                <th class="py-4 px-5 font-extrabold text-navy bg-navy/5">التخزين المرفق</th>
+                                <td class="py-4 px-5 font-semibold text-navy/85">كارت ذاكرة 64 جيجابايت عالي السرعة مجاناً</td>
+                            </tr>
+                            <tr class="hover:bg-gold/5 transition">
+                                <th class="py-4 px-5 font-extrabold text-navy bg-navy/5">الاتصال والملاحة</th>
+                                <td class="py-4 px-5 font-semibold text-navy/85">واي فاي 6 مدمج + GPS + دعم 4G</td>
+                            </tr>
+                            <tr class="hover:bg-gold/5 transition">
+                                <th class="py-4 px-5 font-extrabold text-navy bg-navy/5">حماية الوقوف</th>
+                                <td class="py-4 px-5 font-semibold text-navy/85">وضع إيقاف ومراقبة ذكية 24 ساعة</td>
+                            </tr>
+                            <tr class="hover:bg-gold/5 transition">
+                                <th class="py-4 px-5 font-extrabold text-navy bg-navy/5">تحمل الحرارة والطاقة</th>
+                                <td class="py-4 px-5 font-semibold text-navy/85">مكثف فائق (Supercapacitor) من -20°C إلى 70°C</td>
+                            </tr>
+                            <tr class="hover:bg-gold/5 transition">
+                                <th class="py-4 px-5 font-extrabold text-navy bg-navy/5">مساعدة السائق</th>
+                                <td class="py-4 px-5 font-semibold text-navy/85">نظام ADAS 2.0 (تنبيه الإرهاق وتحرك السيارة الأمامية)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. قسم الأسئلة الشائعة (FAQ Accordion) -->
+    <section class="py-14 sm:py-20 bg-ivory border-t border-navy/10">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 space-y-2">
+                <span class="text-xs font-extrabold text-gold-dark tracking-widest uppercase">إجابات سريعة</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-navy">الأسئلة الشائعة</h2>
+            </div>
+
+            <div class="space-y-4">
+                <details class="group bg-ivory-card border border-navy/10 rounded-2xl p-5 shadow-sm open:border-gold/60 transition">
+                    <summary class="flex items-center justify-between cursor-pointer font-extrabold text-navy text-sm sm:text-base">
+                        <span>هل تتحمل الكاميرا حرارة الصيف العالية في السعودية؟</span>
+                        <svg class="faq-icon w-5 h-5 text-gold-dark transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </summary>
+                    <p class="mt-3 text-sm text-navy/75 leading-relaxed">
+                        نعم، تأتي كاميرا DDPAI N4T Pro مزودة بمكثف فائق (Supercapacitor) بدلاً من البطاريات التقليدية، مما يجعلها آمنة ومقاومة لدرجات الحرارة من -20°C وحتى 70°C.
+                    </p>
+                </details>
+
+                <details class="group bg-ivory-card border border-navy/10 rounded-2xl p-5 shadow-sm open:border-gold/60 transition">
+                    <summary class="flex items-center justify-between cursor-pointer font-extrabold text-navy text-sm sm:text-base">
+                        <span>هل تأتي بطاقة الذاكرة مرفقة داخل العلبة؟</span>
+                        <svg class="faq-icon w-5 h-5 text-gold-dark transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </summary>
+                    <p class="mt-3 text-sm text-navy/75 leading-relaxed">
+                        نعم، المنتج يشمل كارت ذاكرة 64 جيجابايت عالي السرعة مرفقاً لتبدأ التصوير مباشرة بعد التركيب.
+                    </p>
+                </details>
+
+                <details class="group bg-ivory-card border border-navy/10 rounded-2xl p-5 shadow-sm open:border-gold/60 transition">
+                    <summary class="flex items-center justify-between cursor-pointer font-extrabold text-navy text-sm sm:text-base">
+                        <span>كيف أستخدم كود الخصم LO10؟</span>
+                        <svg class="faq-icon w-5 h-5 text-gold-dark transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </summary>
+                    <p class="mt-3 text-sm text-navy/75 leading-relaxed">
+                        اضغط على زر "نسخ الكود" الموجود في الصفحة، ثم انتقل إلى صفحة الشراء عبر متجرنا والصق الكود <strong>LO10</strong> في خانة كود الخصم قبل إتمام الدفع.
+                    </p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. بانر كود الخصم والدعوة النهائية للطلب (Final CTA Banner) -->
+    <section class="py-14 sm:py-20 bg-navy text-ivory-card relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-72 h-72 bg-gold/15 rounded-full blur-3xl"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-6">
+            <span class="inline-flex items-center gap-1.5 bg-gold/20 text-gold-light border border-gold/40 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold">
+                باقي 2 وحدات فقط في المخزون! لا تفوت العرض
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-black leading-tight">
+                جاهز تحمي سيارتك بـ <span class="text-gold">DDPAI N4T Pro</span>؟
+            </h2>
+            <p class="text-ivory-card/80 text-sm sm:text-base max-w-xl mx-auto">
+                احصل عليها الآن بسعر العرض <strong>479.00 ريال</strong> بدلاً من 599.00 ريال، ولا تنسَ تطبيق كود الخصم الإضافي عند إتمام الطلب في نون:
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+                <button onclick="copyPromoCode()" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-white/10 hover:bg-white/15 border-2 border-dashed border-gold text-ivory-card px-6 py-4 rounded-2xl transition cursor-pointer">
+                    <span class="text-xs font-bold text-gold-light">انسخ الكود:</span>
+                    <span class="text-2xl font-black text-gold tracking-widest">LO10</span>
+                    <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                    </svg>
+                </button>
+
+                <a href="https://the-finds-boutique.vercel.app/" target="_blank" rel="noopener noreferrer"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gold hover:bg-gold-dark text-navy font-black text-base sm:text-lg px-8 py-4 rounded-2xl shadow-xl transition transform hover:-translate-y-0.5">
+                    <span>شراء المنتج الآن</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. الفوتر (Footer) -->
+    <footer class="bg-[#0F1E24] text-ivory-card/70 py-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <div class="flex items-center gap-2 font-bold text-ivory-card">
+                <span class="w-2 h-2 rounded-full bg-gold"></span>
+                <span>The Finds Boutique</span>
+                <span class="text-white/30">|</span>
+                <span class="text-ivory-card/60 font-medium">جميع الحقوق محفوظة © 2026</span>
+            </div>
+            <a href="https://the-finds-boutique.vercel.app/" target="_blank" rel="noopener noreferrer"
+               class="text-gold hover:text-gold-light font-semibold transition">
+                تصفح باقي مختارات المتجر ←
+            </a>
+        </div>
+    </footer>
+
+    <!-- شريط طلب ثابت للجوال (Mobile Sticky Footer) -->
+    <div class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-ivory-card/95 backdrop-blur-md border-t border-gold/40 px-4 py-3 shadow-[0_-8px_25px_rgba(23,45,53,0.12)]">
+        <div class="flex items-center justify-between gap-3">
+            <div class="leading-tight">
+                <div class="text-base font-black text-navy">479.00 <span class="text-xs font-bold">ريال</span></div>
+                <button onclick="copyPromoCode()" class="text-[11px] font-bold text-gold-dark flex items-center gap-1 cursor-pointer">
+                    <span>كود: <strong class="text-navy tracking-wider">LO10</strong></span>
+                    <span class="underline">نسخ</span>
+                </button>
+            </div>
+            <a href="https://the-finds-boutique.vercel.app/" target="_blank" rel="noopener noreferrer"
+               class="flex-1 text-center bg-navy text-ivory-card font-extrabold text-sm py-3 px-4 rounded-xl shadow-md">
+                اطلب الآن ←
+            </a>
+        </div>
+    </div>
+
+    <!-- جافاسكربت للتفاعل (نسخ الكود + Lightbox + التبويبات) -->
+    <script>
+        // دالة فتح نافذة تكبير الصور (Lightbox)
+        function openLightbox(src, caption) {
+            const modal = document.getElementById('lightboxModal');
+            const img = document.getElementById('lightboxImg');
+            const cap = document.getElementById('lightboxCaption');
+            img.src = src;
+            cap.textContent = caption || '';
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // دالة إغلاق نافذة تكبير الصور
+        function closeLightbox(event, force = false) {
+            if (force || event.target.id === 'lightboxModal') {
+                const modal = document.getElementById('lightboxModal');
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        // إغلاق Lightbox بزر Esc
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox(e, true);
+        });
+
+        // دالة نسخ كود الخصم LO10 باستخدام execCommand المتوافق مع كل المتصفحات و iFrames
+        function copyPromoCode() {
+            const code = 'LO10';
+            const tempInput = document.createElement('textarea');
+            tempInput.value = code;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast();
+                updateCopyButtonText();
+            } catch (err) {
+                console.error('تعذر نسخ الكود:', err);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // إظهار إشعار النسخ
+        function showToast() {
+            const toast = document.getElementById('copyToast');
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2600);
+        }
+
+        // تحديث نص زر النسخ في القسم الرئيسي مؤقتاً
+        function updateCopyButtonText() {
+            const btn = document.getElementById('heroCopyBtn');
+            if (!btn) return;
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<span>تم النسخ!</span>';
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+            }, 2000);
+        }
+
+        // بيانات التبويبات التفاعلية
+        const tabsData = [
+            {
+                badge: 'دقة 4K + 1080P + 1080P',
+                title: 'وضوح سينمائي من جميع الجهات',
+                desc: 'لا تكتفي بتصوير الطريق أمامك فقط؛ بل تلتقط كاميرا DDPAI N4T Pro الطريق الأمامي بدقة 4K، وداخل المقصورة بدقة 1080P، والخلفية بدقة 1080P مع دعم HDR لمنحك دليلاً قاطعاً وواضحاً في كل الظروف.',
+                stat: '3x',
+                statLabel: 'قنوات تسجيل'
+            },
+            {
+                badge: 'NightVIS 2.0 + AI ISP',
+                title: 'رؤية ليلية واضحة بفضل الذكاء الاصطناعي',
+                desc: 'تقلل معالجة AI ISP التشويش في الليل وتعزز التباين والإضاءة تلقائياً، لتظهر لك لوحات السيارات وتفاصيل الطريق بوضوح عالٍ حتى في الشوارع المظلمة.',
+                stat: 'AI',
+                statLabel: 'تحسين ليلي ذكي'
+            },
+            {
+                badge: 'Supercapacitor Safe',
+                title: 'مصممة لتحمل حرارة الصيف القاسية',
+                desc: 'بدلاً من البطاريات التقليدية التي تتأثر بالحرارة، تعتمد الكاميرا على مكثف فائق يعمل بأمان واستقرار تام في درجات حرارة تتراوح بين -20°C وحتى 70°C.',
+                stat: '70°C',
+                statLabel: 'تحمل حراري'
+            },
+            {
+                badge: 'Wi-Fi 6 + GPS + 4G',
+                title: 'اتصال أسرع وتحكم كامل عبر تطبيق الهاتف',
+                desc: 'شاهد المقاطع وحمّلها بسرعة فائقة عبر Wi-Fi 6، وتتبع موقع سيارتك ومسار رحلاتك بدقة عبر GPS المدمج مع دعم شبكات 4G.',
+                stat: 'Wi-Fi 6',
+                statLabel: 'نقل فائق السرعة'
+            }
+        ];
+
+        // دالة التبديل بين التبويبات
+        function switchTab(index) {
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach((btn, i) => {
+                if (i === index) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            const data = tabsData[index];
+            document.getElementById('tabBadge').textContent = data.badge;
+            document.getElementById('tabTitle').textContent = data.title;
+            document.getElementById('tabDesc').textContent = data.desc;
+            document.getElementById('tabStat').textContent = data.stat;
+            document.getElementById('tabStatLabel').textContent = data.statLabel;
+        }
+    </script>
+</body>
+</html>
